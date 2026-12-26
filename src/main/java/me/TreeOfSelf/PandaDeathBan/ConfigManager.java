@@ -31,6 +31,7 @@ public class ConfigManager {
         );
         // First death with less playtime than this gets one of the shorter bans below, 0 = off
         public long newPlayerPlaytimeSeconds = 0;
+        // 0 = no ban, they respawn right away and get newPlayerNoBanMessage in chat
         public long newPlayerPvpBanSeconds = 900;
         public long newPlayerBanSeconds = 3600;
         public List<String> newPlayerPvpBanMessage = Arrays.asList(
@@ -40,6 +41,10 @@ public class ConfigManager {
                 "",
                 "<white>Be careful who you trust, and don't share your coords.</white>",
                 "<gray>First deaths get a short ban. The next one is %full_ban_time%.</gray>"
+        );
+        public List<String> newPlayerNoBanMessage = Arrays.asList(
+                "<red><bold>You were killed by another player. Do not trust anyone, and don't share your coords!",
+                "<yellow>You were not banned because it was your first death. The next death bans you for %full_ban_time%."
         );
         public List<String> newPlayerBanMessage = Arrays.asList(
                 "<red>☠ You are Dead ☠</red>",
@@ -76,6 +81,9 @@ public class ConfigManager {
                 }
                 if (config.newPlayerPvpBanMessage == null) {
                     config.newPlayerPvpBanMessage = new Config().newPlayerPvpBanMessage;
+                }
+                if (config.newPlayerNoBanMessage == null) {
+                    config.newPlayerNoBanMessage = new Config().newPlayerNoBanMessage;
                 }
                 if (config.newPlayerBanMessage == null) {
                     config.newPlayerBanMessage = new Config().newPlayerBanMessage;

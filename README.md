@@ -39,6 +39,10 @@ Drop-in Fabric server mod that adds death bans to your server.
     "<white>Be careful who you trust, and don't share your coords.</white>",
     "<gray>First deaths get a short ban. The next one is %full_ban_time%.</gray>"
   ],
+  "newPlayerNoBanMessage": [
+    "<red><bold>You were killed by another player. Do not trust anyone, and don't share your coords!",
+    "<yellow>You were not banned because it was your first death. The next death bans you for %full_ban_time%."
+  ],
   "newPlayerBanMessage": [
     "<red>☠ You are Dead ☠</red>",
     "",
@@ -51,6 +55,8 @@ Drop-in Fabric server mod that adds death bans to your server.
 ```
 
 `newPlayerPlaytimeSeconds`: a first death with less playtime than this gets the shorter ban. `0` turns it off, `3600` is one hour.
+
+`newPlayerPvpBanSeconds`: set to `0` for no ban at all when a player killed them. They respawn right away and get `newPlayerNoBanMessage` in chat.
 
 ## Try it out
 `hardcoreanarchy.gay`   (Deathban Anarchy)  

@@ -3,7 +3,9 @@ package me.TreeOfSelf.PandaDeathBan;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,6 +26,16 @@ public class PandaDeathBan implements ModInitializer {
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, dedicated, environment) -> {
 			DeathBanResetCommand.register(dispatcher);
+		});
+
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+			StateSaverAndLoader.PlayerDeathBanData playerData = StateSaverAndLoader.getPlayerState(newPlayer);
+			if (!alive && playerData.banType == BanType.NEW_PLAYER_PVP && playerData.deathUnbanTime == 0L) {
+				MinecraftServer server = newPlayer.level().getServer();
+				playerData.banType = BanType.NORMAL;
+				StateSaverAndLoader.getServerState(server).setDirty();
+				newPlayer.sendSystemMessage(BanMessageUtil.createNoBanMessage(server));
+			}
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {

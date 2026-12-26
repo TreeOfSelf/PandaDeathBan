@@ -21,6 +21,10 @@ public class BanMessageUtil {
         return parseMessageLines(server, playerData.banType.message(), formattedTime);
     }
 
+    public static Component createNoBanMessage(MinecraftServer server) {
+        return parseMessageLines(server, ConfigManager.getConfig().newPlayerNoBanMessage, "");
+    }
+
     private static Component parseMessageLines(MinecraftServer server, java.util.List<String> lines, String timeRemaining) {
         MutableComponent message = Component.empty();
         ParserContext ctx = ServerPlaceholderContext.of(server).asParserContext();

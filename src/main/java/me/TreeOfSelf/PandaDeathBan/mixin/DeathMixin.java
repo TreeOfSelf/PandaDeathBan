@@ -18,6 +18,12 @@ public class DeathMixin {
 		StateSaverAndLoader.PlayerDeathBanData playerData = StateSaverAndLoader.getPlayerState(serverPlayer);
 
 		playerData.banType = BanType.of(serverPlayer, source);
+		if (playerData.banType.seconds() <= 0) {
+			playerData.deathUnbanTime = 0L;
+			playerData.disconnectAtTick = -1;
+			StateSaverAndLoader.getServerState(serverPlayer.level().getServer()).setDirty();
+			return;
+		}
 		long currentTimeMillis = System.currentTimeMillis();
 		playerData.deathUnbanTime = (currentTimeMillis / 1000L) + playerData.banType.seconds();
 		playerData.disconnectAtTick = serverPlayer.level().getServer().getTickCount() + (ConfigManager.getConfig().disconnectTimerSeconds * 20);
