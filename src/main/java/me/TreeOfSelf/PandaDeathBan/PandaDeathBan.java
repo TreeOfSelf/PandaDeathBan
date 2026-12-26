@@ -40,12 +40,12 @@ public class PandaDeathBan implements ModInitializer {
 			for (ServerPlayer player : playersToDisconnect) {
 				StateSaverAndLoader.PlayerDeathBanData playerData = StateSaverAndLoader.getPlayerState(player);
 				long currentTimeMillis = System.currentTimeMillis();
-				playerData.deathUnbanTime = (currentTimeMillis / 1000L) + ConfigManager.getConfig().banDurationSeconds;
+				playerData.deathUnbanTime = (currentTimeMillis / 1000L) + playerData.banType.seconds();
 				playerData.disconnectAtTick = -1;
 				StateSaverAndLoader.getServerState(server).setDirty();
 
 				if (player.connection != null) {
-					player.connection.disconnect(BanMessageUtil.createBanMessage(server, playerData.deathUnbanTime));
+					player.connection.disconnect(BanMessageUtil.createBanMessage(server, playerData));
 				}
 			}
 		});

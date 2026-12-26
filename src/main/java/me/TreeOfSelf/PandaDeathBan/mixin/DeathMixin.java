@@ -1,5 +1,6 @@
 package me.TreeOfSelf.PandaDeathBan.mixin;
 
+import me.TreeOfSelf.PandaDeathBan.BanType;
 import me.TreeOfSelf.PandaDeathBan.ConfigManager;
 import me.TreeOfSelf.PandaDeathBan.StateSaverAndLoader;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,8 +17,9 @@ public class DeathMixin {
 		ServerPlayer serverPlayer = (ServerPlayer)(Object)this;
 		StateSaverAndLoader.PlayerDeathBanData playerData = StateSaverAndLoader.getPlayerState(serverPlayer);
 
+		playerData.banType = BanType.of(serverPlayer, source);
 		long currentTimeMillis = System.currentTimeMillis();
-		playerData.deathUnbanTime = (currentTimeMillis / 1000L) + ConfigManager.getConfig().banDurationSeconds;
+		playerData.deathUnbanTime = (currentTimeMillis / 1000L) + playerData.banType.seconds();
 		playerData.disconnectAtTick = serverPlayer.level().getServer().getTickCount() + (ConfigManager.getConfig().disconnectTimerSeconds * 20);
 		StateSaverAndLoader.getServerState(serverPlayer.level().getServer()).setDirty();
 	}

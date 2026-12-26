@@ -8,6 +8,7 @@ Drop-in Fabric server mod that adds death bans to your server.
 - Doesn't ban instantly like most mods. Most mods instant-ban you which is jarring. This mod has a configurable timer where you stare at the death screen unable to respawn before it bans you.
 - Configurable ban time
 - Configurable ban message
+- Optional shorter bans for a new player's first death, with their own messages: one for being killed by a player, one for everything else
 - Supports ACTUAL hardcore worlds, shows hardcore hearts to your players, without allowing them to go into spectator. (Must be enabled in your level.dat or server.properties at world generation)
 
 ## Commands
@@ -26,9 +27,30 @@ Drop-in Fabric server mod that adds death bans to your server.
     "<white>You can join in: <yellow>%death_time_remaining%</yellow></white>",
     "",
     "<gray>Discord: discord.hardcoreanarchy.gay</gray>"
+  ],
+  "newPlayerPlaytimeSeconds": 0,
+  "newPlayerPvpBanSeconds": 900,
+  "newPlayerBanSeconds": 3600,
+  "newPlayerPvpBanMessage": [
+    "<red>☠ Looks like you got spawn killed ☠</red>",
+    "",
+    "<white>You can join in: <yellow>%death_time_remaining%</yellow></white>",
+    "",
+    "<white>Be careful who you trust, and don't share your coords.</white>",
+    "<gray>First deaths get a short ban. The next one is %full_ban_time%.</gray>"
+  ],
+  "newPlayerBanMessage": [
+    "<red>☠ You are Dead ☠</red>",
+    "",
+    "<white>You can join in: <yellow>%death_time_remaining%</yellow></white>",
+    "",
+    "<white>Be careful out there.</white>",
+    "<gray>First deaths get a short ban. The next one is %full_ban_time%.</gray>"
   ]
 }
 ```
+
+`newPlayerPlaytimeSeconds`: a first death with less playtime than this gets the shorter ban. `0` turns it off, `3600` is one hour.
 
 ## Try it out
 `hardcoreanarchy.gay`   (Deathban Anarchy)  

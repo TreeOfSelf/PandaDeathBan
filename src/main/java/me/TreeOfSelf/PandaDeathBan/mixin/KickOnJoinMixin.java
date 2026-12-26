@@ -24,7 +24,7 @@ public class KickOnJoinMixin {
 		StateSaverAndLoader.PlayerDeathBanData playerData = StateSaverAndLoader.getPlayerState(nameAndId.id(), self.getServer());
 		long currentTimeMillis = System.currentTimeMillis() / 1000L;
 		if (playerData.deathUnbanTime > currentTimeMillis) {
-			cir.setReturnValue(BanMessageUtil.createBanMessage(self.getServer(), playerData.deathUnbanTime));
+			cir.setReturnValue(BanMessageUtil.createBanMessage(self.getServer(), playerData));
 		} else {
 			playerData.disconnectAtTick = -1;
 			StateSaverAndLoader.getServerState(self.getServer()).setDirty();

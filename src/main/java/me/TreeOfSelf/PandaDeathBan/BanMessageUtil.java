@@ -13,14 +13,12 @@ public class BanMessageUtil {
             .serverPlaceholders()
             .build();
 
-    public static Component createBanMessage(MinecraftServer server, long unbanTime) {
-        ConfigManager.Config config = ConfigManager.getConfig();
-
+    public static Component createBanMessage(MinecraftServer server, StateSaverAndLoader.PlayerDeathBanData playerData) {
         long currentTimeMillis = System.currentTimeMillis() / 1000L;
-        long remainingTime = unbanTime - currentTimeMillis;
+        long remainingTime = playerData.deathUnbanTime - currentTimeMillis;
 
         String formattedTime = formatTimeRemaining(remainingTime);
-        return parseMessageLines(server, config.banMessage, formattedTime);
+        return parseMessageLines(server, playerData.banType.message(), formattedTime);
     }
 
     private static Component parseMessageLines(MinecraftServer server, java.util.List<String> lines, String timeRemaining) {
@@ -28,7 +26,8 @@ public class BanMessageUtil {
         ParserContext ctx = ServerPlaceholderContext.of(server).asParserContext();
 
         for (int i = 0; i < lines.size(); i++) {
-            String line = lines.get(i).replace("%death_time_remaining%", timeRemaining);
+            String line = lines.get(i).replace("%death_time_remaining%", timeRemaining)
+                    .replace("%full_ban_time%", formatTimeRemaining(ConfigManager.getConfig().banDurationSeconds));
             message.append(BAN_MESSAGE_PARSER.parseComponent(line, ctx));
 
             if (i < lines.size() - 1) {

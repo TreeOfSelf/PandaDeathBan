@@ -61,18 +61,21 @@ public class StateSaverAndLoader extends SavedData {
     public static class PlayerDeathBanData {
         public static final Codec<PlayerDeathBanData> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.LONG.optionalFieldOf("deathUnbanTime", 0L).forGetter(d -> d.deathUnbanTime),
-                Codec.LONG.optionalFieldOf("disconnectAtTick", -1L).forGetter(d -> d.disconnectAtTick)
+                Codec.LONG.optionalFieldOf("disconnectAtTick", -1L).forGetter(d -> d.disconnectAtTick),
+                Codec.STRING.xmap(BanType::byName, BanType::name).optionalFieldOf("banType", BanType.NORMAL).forGetter(d -> d.banType)
         ).apply(i, PlayerDeathBanData::new));
 
         public long deathUnbanTime = 0L;
         public long disconnectAtTick = -1L;
+        public BanType banType = BanType.NORMAL;
 
         public PlayerDeathBanData() {
         }
 
-        public PlayerDeathBanData(long deathUnbanTime, long disconnectAtTick) {
+        public PlayerDeathBanData(long deathUnbanTime, long disconnectAtTick, BanType banType) {
             this.deathUnbanTime = deathUnbanTime;
             this.disconnectAtTick = disconnectAtTick;
+            this.banType = banType;
         }
     }
 }

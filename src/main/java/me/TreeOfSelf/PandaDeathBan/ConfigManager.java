@@ -29,6 +29,26 @@ public class ConfigManager {
                 "",
                 "<gray>Discord: discord.hardcoreanarchy.gay</gray>"
         );
+        // First death with less playtime than this gets one of the shorter bans below, 0 = off
+        public long newPlayerPlaytimeSeconds = 0;
+        public long newPlayerPvpBanSeconds = 900;
+        public long newPlayerBanSeconds = 3600;
+        public List<String> newPlayerPvpBanMessage = Arrays.asList(
+                "<red>☠ Looks like you got spawn killed ☠</red>",
+                "",
+                "<white>You can join in: <yellow>%death_time_remaining%</yellow></white>",
+                "",
+                "<white>Be careful who you trust, and don't share your coords.</white>",
+                "<gray>First deaths get a short ban. The next one is %full_ban_time%.</gray>"
+        );
+        public List<String> newPlayerBanMessage = Arrays.asList(
+                "<red>☠ You are Dead ☠</red>",
+                "",
+                "<white>You can join in: <yellow>%death_time_remaining%</yellow></white>",
+                "",
+                "<white>Be careful out there.</white>",
+                "<gray>First deaths get a short ban. The next one is %full_ban_time%.</gray>"
+        );
     }
 
     public static void loadConfig() {
@@ -53,6 +73,12 @@ public class ConfigManager {
                 }
                 if (config.banMessage == null) {
                     config.banMessage = new Config().banMessage;
+                }
+                if (config.newPlayerPvpBanMessage == null) {
+                    config.newPlayerPvpBanMessage = new Config().newPlayerPvpBanMessage;
+                }
+                if (config.newPlayerBanMessage == null) {
+                    config.newPlayerBanMessage = new Config().newPlayerBanMessage;
                 }
 
                 saveConfig();
